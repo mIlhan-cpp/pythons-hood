@@ -1,0 +1,99 @@
+{
+  "name": "pythons-hood",
+  "displayName": "Python’s Hood",
+  "publisher": "pyhood-local",
+  "version": "1.0.1",
+  "description": "Explain Python selections, spot possible side effects and follow calls across files. Works offline.",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Education"
+  ],
+  "main": "./src/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Only local syntax explanations are available."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "pyhood.explain",
+        "title": "Explain Python Selection",
+        "category": "Python’s Hood",
+        "icon": "$(book)"
+      },
+      {
+        "command": "pyhood.ai",
+        "title": "Explain Selection with AI",
+        "category": "Python’s Hood"
+      },
+      {
+        "command": "pyhood.key",
+        "title": "Manage AI Key",
+        "category": "Python’s Hood"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "pyhood.explain",
+          "when": "editorLangId == python",
+          "group": "navigation@9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pyhood.explain",
+          "when": "editorLangId == python"
+        },
+        {
+          "command": "pyhood.ai",
+          "when": "editorLangId == python"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "pyhood.explain",
+          "when": "resourceLangId == python",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "pyhood.explain",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e",
+        "when": "editorTextFocus && editorLangId == python"
+      }
+    ],
+    "configuration": {
+      "title": "Python’s Hood",
+      "properties": {
+        "pyhood.pythonPath": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "description": "Absolute path to a trusted CPython executable for Show bytecode. Leave empty to use python3 (python.exe on Windows)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "npx --yes @vscode/vsce@4.1.1 package --allow-missing-repository --skip-license"
+  },
+  "dependencies": {
+    "@lezer/python": "^1.1.22"
+  },
+  "keywords": [
+    "python",
+    "code reading",
+    "call flow",
+    "bytecode"
+  ]
+}

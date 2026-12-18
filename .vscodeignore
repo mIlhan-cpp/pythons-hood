@@ -1,0 +1,14 @@
+.vscode/**
+test/**
+.gitignore
+PLAN.md
+node_modules/**/*.map
+node_modules/**/*.ts
+node_modules/**/*.mjs
+node_modules/**/*.md
+node_modules/**/src/**
+node_modules/**/test/**
+node_modules/**/dist/*.js
+node_modules/**/*.cts
+node_modules/**/rollup.config.js
+tools/**
