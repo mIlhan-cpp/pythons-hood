@@ -2,11 +2,26 @@
 
 Understand the Python under your cursor without leaving your editor. The first screen gives a short explanation, relevant inputs, a predicted result when available and source links for things worth checking. Open **More information** for the walkthrough.
 
-## Start here
+## Install in VS Code
 
-1. In desktop VS Code 1.96 or newer, open Extensions, choose **… → Install from VSIX…** and select the local package.
-2. Open a Python file. Select a block or put the cursor on a name.
-3. Press **⌘⌥E** on Mac or **Ctrl+Alt+E** on Windows and Linux. The book icon and the right-click command **Explain Python Selection** do the same thing.
+**[Download Python’s Hood v1.0.1 for Windows, macOS and Linux (.vsix)](https://github.com/mIlhan-cpp/pythons-hood/releases/download/v1.0.1/pythons-hood-1.0.1.vsix)**
+
+1. Save the `.vsix` file using the link above. Leave it packaged.
+2. Open desktop VS Code 1.96 or newer. Click **Extensions** in the left sidebar.
+3. Click **…** at the top of the Extensions view and choose **Install from VSIX…**.
+4. Select `pythons-hood-1.0.1.vsix` from your Downloads folder. Reload VS Code if prompted.
+
+If you prefer the terminal, run this from the folder containing the download.
+
+```sh
+code --install-extension pythons-hood-1.0.1.vsix
+```
+
+## Try your first explanation
+
+1. Open a `.py` file. Select a block or put the cursor on a function name.
+2. Press **Ctrl+Alt+E** on Windows or Linux, or **⌘⌥E** on Mac. You can also right-click and choose **Explain Python Selection**.
+3. Read the explanation beside your code. Choose **Show call flow** when available to follow calls across files.
 
 Reading a file locally needs no Python installation, API key or background service. If you edit a file in the explanation, use **Explain current selection** to update the snapshot.
 
